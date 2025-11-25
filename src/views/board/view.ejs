@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title><%= post.title %></title>
+        <link rel="stylesheet" href="/css/board.css" />
+    </head>
+    <body>
+        <div class="container">
+            <h2 style="border-bottom: none"><%= post.title %></h2>
+            <div
+                style="
+                    border-bottom: 1px solid #eee;
+                    padding-bottom: 10px;
+                    color: #666;
+                    font-size: 14px;
+                "
+            >
+                작성자: <b><%= post.user_name %></b> | 조회수: <%= post.views %>
+                | 날짜: <%= post.created_at.toISOString().slice(0,10) %>
+            </div>
+
+            <div style="min-height: 200px; padding: 20px 0; line-height: 1.6">
+                <pre style="font-family: inherit; white-space: pre-wrap">
+<%= post.content %></pre
+                >
+            </div>
+
+            <div
+                style="
+                    border-top: 1px solid #ddd;
+                    padding-top: 20px;
+                    text-align: right;
+                "
+            >
+                <a href="/board" class="btn">목록</a>
+                <% if (user && (user.user_id === post.user_id || user.login_id
+                === 'admin')) { %>
+                <a
+                    href="/board/edit/<%= post.board_id %>"
+                    class="btn btn-primary"
+                    >수정</a
+                >
+                <a
+                    href="/board/delete/<%= post.board_id %>"
+                    class="btn btn-danger"
+                    onclick="return confirm('삭제하시겠습니까?')"
+                    >삭제</a
+                >
+                <% } %>
+            </div>
+        </div>
+    </body>
+</html>

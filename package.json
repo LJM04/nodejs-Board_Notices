@@ -1,0 +1,21 @@
+{
+    "name": "board_notices",
+    "version": "1.0.0",
+    "main": "index.js",
+    "scripts": {
+        "start": "node src/app.js",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "description": "",
+    "dependencies": {
+        "body-parser": "^2.2.1",
+        "ejs": "^3.1.10",
+        "express": "^5.1.0",
+        "express-session": "^1.18.2",
+        "mysql2": "^3.15.3",
+        "open": "^8.4.2"
+    }
+}

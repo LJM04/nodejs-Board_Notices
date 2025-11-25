@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title><%= post.title %></title>
+        <link rel="stylesheet" href="/css/board.css" />
+    </head>
+    <body>
+        <div class="container">
+            <!-- 제목 부분 -->
+            <h2 style="border-bottom: none; color: #d35400">
+                [공지] <%= post.title %>
+            </h2>
+
+            <div
+                style="
+                    border-bottom: 1px solid #eee;
+                    padding-bottom: 10px;
+                    color: #666;
+                    font-size: 14px;
+                "
+            >
+                작성자: <b><%= post.user_name %></b> | 조회수: <%= post.views %>
+                | 날짜: <%= post.created_at.toISOString().slice(0,10) %>
+            </div>
+
+            <!-- 본문 내용 -->
+            <div style="min-height: 200px; padding: 20px 0; line-height: 1.6">
+                <pre style="font-family: inherit; white-space: pre-wrap">
+<%= post.content %></pre
+                >
+            </div>
+
+            <!-- 버튼 영역 -->
+            <div
+                style="
+                    border-top: 1px solid #ddd;
+                    padding-top: 20px;
+                    text-align: right;
+                "
+            >
+                <a href="/notice" class="btn">목록</a>
+
+                <!-- 관리자(admin) 이거나 작성자 본인일 경우 수정/삭제 버튼 노출 -->
+                <% if (user && (user.login_id === 'admin' || user.user_id ===
+                post.user_id)) { %>
+                <a
+                    href="/notice/edit/<%= post.notice_id %>"
+                    class="btn btn-primary"
+                    >수정</a
+                >
+                <a
+                    href="/notice/delete/<%= post.notice_id %>"
+                    class="btn btn-danger"
+                    onclick="return confirm('이 공지사항을 삭제하시겠습니까?')"
+                    >삭제</a
+                >
+                <% } %>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,87 @@
+@charset "utf-8";
+
+/* === 초기화 & 공통 폰트 === */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center; /* 가로 중앙 */
+    align-items: center; /* 세로 중앙 */
+    height: 100vh;
+}
+
+/* === 로그인/가입 폼 컨테이너 === */
+form {
+    background-color: white;
+    width: 400px;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 30px;
+    color: #333;
+    font-size: 24px;
+}
+
+/* === 입력창 스타일 === */
+.input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+label {
+    display: block;
+    margin-bottom: 5px;
+    color: #666;
+    font-size: 14px;
+}
+input[type='text'],
+input[type='password'] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+input:focus {
+    border-color: #4a90e2;
+    outline: none;
+}
+
+/* === 버튼 스타일 === */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+button:hover {
+    background-color: #357abd;
+}
+
+/* === 하단 링크 === */
+.links {
+    margin-top: 20px;
+    font-size: 14px;
+}
+.links a {
+    color: #666;
+    text-decoration: none;
+}
+.links a:hover {
+    text-decoration: underline;
+}

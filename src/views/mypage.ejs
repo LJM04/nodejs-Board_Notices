@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>마이페이지</title>
+        <link rel="stylesheet" href="/css/board.css" />
+        <style>
+            .section-title {
+                margin-top: 40px;
+                border-bottom: 2px dashed #ddd;
+                padding-bottom: 10px;
+                color: #555;
+            }
+            .empty-msg {
+                padding: 20px;
+                color: #888;
+                text-align: center;
+                background: #fafafa;
+                border-radius: 5px;
+            }
+            .btn-small {
+                padding: 5px 10px;
+                font-size: 12px;
+                margin-left: 2px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="nav-bar">
+                <a href="/board">🏠 게시판 홈</a>
+                <a href="/logout">로그아웃</a>
+            </div>
+
+            <h2>👤 마이페이지</h2>
+            <div
+                style="
+                    padding: 10px;
+                    background: #eef2f7;
+                    border-radius: 5px;
+                    margin-bottom: 30px;
+                "
+            >
+                <strong><%= user.user_name %></strong> (<%= user.login_id %>)
+                님의 활동 내역입니다. <% if(user.can_post_notice) { %>
+                <span
+                    style="color: #e67e22; font-weight: bold; margin-left: 10px"
+                    >[📢 공지 작성 권한 보유]</span
+                >
+                <% } %>
+            </div>
+
+            <!-- 1. 내가 쓴 자유게시판 글 -->
+            <h3 class="section-title">
+                📝 나의 자유게시판 글 (<%= myBoards.length %>개)
+            </h3>
+            <table>
+                <tr>
+                    <th width="10%">번호</th>
+                    <th width="50%">제목</th>
+                    <th width="15%">조회수</th>
+                    <th width="25%">관리</th>
+                </tr>
+                <% if(myBoards.length === 0) { %>
+                <tr>
+                    <td colspan="4" class="empty-msg">작성한 글이 없습니다.</td>
+                </tr>
+                <% } %> <% myBoards.forEach(post => { %>
+                <tr>
+                    <td><%= post.board_id %></td>
+                    <td class="title">
+                        <a href="/board/view/<%= post.board_id %>"
+                            ><%= post.title %></a
+                        >
+                    </td>
+                    <td><%= post.views %></td>
+                    <td>
+                        <a
+                            href="/board/edit/<%= post.board_id %>"
+                            class="btn btn-primary btn-small"
+                            >수정</a
+                        >
+                        <a
+                            href="/board/delete/<%= post.board_id %>"
+                            class="btn btn-danger btn-small"
+                            onclick="return confirm('삭제하시겠습니까?')"
+                            >삭제</a
+                        >
+                    </td>
+                </tr>
+                <% }) %>
+            </table>
+
+            <!-- 2. 내가 쓴 공지사항 (관리자 OR 권한 보유자에게 보임) -->
+            <% if(user.login_id === 'admin' || user.can_post_notice) { %>
+            <h3 class="section-title">
+                📢 나의 공지사항 (<%= myNotices.length %>개)
+            </h3>
+            <table>
+                <tr>
+                    <th width="10%">번호</th>
+                    <th width="50%">제목</th>
+                    <th width="15%">조회수</th>
+                    <th width="25%">관리</th>
+                </tr>
+                <% if(myNotices.length === 0) { %>
+                <tr>
+                    <td colspan="4" class="empty-msg">
+                        작성한 공지사항이 없습니다.
+                    </td>
+                </tr>
+                <% } %> <% myNotices.forEach(post => { %>
+                <tr>
+                    <td><%= post.notice_id %></td>
+                    <td class="title">
+                        <a href="/notice/view/<%= post.notice_id %>"
+                            ><%= post.title %></a
+                        >
+                    </td>
+                    <td><%= post.views %></td>
+                    <td>
+                        <a
+                            href="/notice/edit/<%= post.notice_id %>"
+                            class="btn btn-primary btn-small"
+                            >수정</a
+                        >
+                        <a
+                            href="/notice/delete/<%= post.notice_id %>"
+                            class="btn btn-danger btn-small"
+                            onclick="return confirm('삭제하시겠습니까?')"
+                            >삭제</a
+                        >
+                    </td>
+                </tr>
+                <% }) %>
+            </table>
+            <% } %>
+        </div>
+    </body>
+</html>

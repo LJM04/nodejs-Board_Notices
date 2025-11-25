@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>공지사항</title>
+    <link rel="stylesheet" href="/css/board.css">
+</head>
+<body>
+    <div class="container">
+        <div class="nav-bar">
+            <span>
+                <a href="/mypage" style="font-weight: bold; color: #2c3e50; text-decoration: underline;">
+                <%= user.user_name %>님</a>
+            </span>
+            <a href="/board">🏠 자유게시판으로</a>
+            <a href="/logout">로그아웃</a>
+        </div>
+
+        <div class="top-actions">
+            <% if(user && user.login_id === 'admin' || user.can_post_notice) { %>
+                <a href="/notice/write" class="btn btn-primary">📢 공지 등록</a>
+            <% } %>
+        </div>
+
+        <h2>📢 공지사항</h2>
+
+        <table>
+            <tr>
+                <th width="10%">번호</th>
+                <th width="60%">제목</th>
+                <th width="15%">작성자</th>
+                <th width="15%">날짜</th>
+            </tr>
+            <% if(notices.length === 0) { %>
+                <tr><td colspan="4">등록된 공지사항이 없습니다.</td></tr>
+            <% } %>
+            <% notices.forEach(post => { %>
+            <tr>
+                <td><%= post.notice_id %></td>
+                <td class="title"><a href="/notice/view/<%= post.notice_id %>"><%= post.title %></a></td>
+                <td><%= post.user_name %></td>
+                <td><%= post.created_at.toISOString().slice(0,10) %></td>
+            </tr>
+            <% }) %>
+        </table>
+
+        <div class="pagination">
+             <% for(let i=1; i<=totalPages; i++) { %>
+                <a href="/notice?page=<%= i %>&searchType=<%= searchType %>&keyword=<%= keyword %>"><%= i %></a>
+            <% } %>
+        </div>
+
+        <form action="/notice" method="get" class="search-area">
+            <select name="searchType">
+                <option value="title" <%= searchType==='title'?'selected':'' %>>제목</option>
+                <option value="both" <%= searchType==='both'?'selected':'' %>>제목+내용</option>
+                <option value="writer" <%= searchType==='writer'?'selected':'' %>>작성자</option>
+            </select>
+            <input type="text" name="keyword" value="<%= keyword %>" placeholder="검색어를 입력하세요">
+            <button type="submit" class="btn btn-secondary">검색</button>
+        </form>
+    </div>
+</body>
+</html>
